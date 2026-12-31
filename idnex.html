@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>びりびり椅子</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./js/main.js"></script>
+</head>
+
+<body>
+    <main class="container">
+
+        <header>
+            <div class="logo">⚡ BIRIBIRI CHAIR</div>
+            <h1>びりびり椅子</h1>
+            <p class="subtitle">最後まで生き残れ。</p>
+        </header>
+
+        <section class="game-panel">
+
+            <div class="info">
+                <div class="player-card">
+                    <span class="player-label">PLAYER A</span>
+                    <div id="playerA">A：0 pt / 0 out</div>
+                </div>
+
+                <div class="player-card">
+                    <span class="player-label">PLAYER B</span>
+                    <div id="playerB">B：0 pt / 0 out</div>
+                </div>
+            </div>
+
+            <div class="my-role-panel">
+                <p id="myRole">ルームに参加してください</p>
+            </div>
+
+            <div class="status-panel">
+                <p id="status">ゲーム開始！</p>
+                <p id="message"></p>
+            </div>
+
+            <div class="display">
+                <button>12</button>
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+                <button>10</button>
+                <button>11</button>
+            </div>
+
+            <div class="game-buttons">
+                <button id="reset" class="reset-button">↻ リセット</button>
+            </div>
+
+        </section>
+
+        <section class="online-panel">
+            <h2>ONLINE MATCH</h2>
+
+            <button id="createRoom" class="create-button">
+                ＋ ルームを作成
+            </button>
+
+            <div class="room-display">
+                <p class="room-label">YOUR ROOM ID</p>
+                <div id="roomInfo">------</div>
+                <button id="copyRoom" class="copy-button" disabled>
+                    IDをコピー
+                </button>
+                <p class="room-hint">このIDを対戦相手に伝えてください</p>
+            </div>
+        </section>
+        <div class="join-room">
+            <h3>ルームに参加</h3>
+
+            <input
+                type="text"
+                id="joinRoomId"
+                placeholder="6桁のルームID"
+                maxlength="6"
+                inputmode="numeric"
+            >
+
+            <button id="joinRoom" class="join-button">
+                参加する
+            </button>
+
+            <p id="joinMessage"></p>
+        </div>
+    </main>
+</body>
+</html>

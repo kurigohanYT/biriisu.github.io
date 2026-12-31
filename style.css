@@ -1,0 +1,353 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, #192b4d 0%, transparent 45%),
+        #080d18;
+    color: #f1f5ff;
+    font-family: 'Noto Sans JP', sans-serif;
+    padding: 35px 15px;
+}
+
+.container {
+    width: min(100%, 650px);
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    color: #38d9ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: 800;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 48px);
+    margin: 12px 0 4px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: #8495b5;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.game-panel,
+.online-panel {
+    background: rgba(18, 29, 50, 0.9);
+    border: 1px solid #263b60;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 15px 50px #0006;
+}
+
+.info {
+    display: flex;
+    gap: 12px;
+}
+
+.player-card {
+    flex: 1;
+    min-width: 0;
+    background: #0c1629;
+    border: 1px solid #263b60;
+    border-radius: 13px;
+    padding: 13px 8px;
+    text-align: center;
+}
+
+.player-label {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    color: #38d9ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+#playerA,
+#playerB {
+    font-size: clamp(11px, 2.8vw, 15px);
+    font-weight: 700;
+}
+
+#status {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    margin: 0;
+}
+
+#message {
+    color: #38d9ff;
+    font-size: 13px;
+    text-align: center;
+    margin: 8px 0 0;
+    min-height: 20px;
+}
+
+.status-panel {
+    background: #0c1629;
+    border-radius: 12px;
+    border: 1px solid #263b60;
+    margin: 18px 0 5px;
+    padding: 15px 10px;
+    min-height: 75px;
+}
+
+.display {
+    position: relative;
+    width: min(90vw, 460px);
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    background: radial-gradient(circle, #172944 0%, #101c31 60%, transparent 61%);
+    border-radius: 50%;
+}
+
+.display button {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid #3b5d83;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1c3557, #10213a);
+    color: #eaf7ff;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px #0008;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.display button:hover:not(:disabled) {
+    background: #245b83;
+    border-color: #38d9ff;
+    box-shadow: 0 0 18px #38d9ff66;
+}
+
+.display button.loser {
+    background: #a8293d;
+    border-color: #ff526c;
+    color: white;
+    box-shadow: 0 0 22px #ff345b99;
+}
+
+.display button:disabled {
+    cursor: default;
+    opacity: 0.2;
+}
+
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.reset-button,
+.create-button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-button {
+    background: #263b60;
+    color: #dceaff;
+}
+
+.reset-button:hover {
+    background: #385782;
+}
+
+.online-panel {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.online-panel h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #38d9ff;
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin: 0 0 18px;
+}
+
+.create-button {
+    width: 100%;
+    background: linear-gradient(100deg, #087fc9, #16b8d5);
+    color: white;
+    font-size: 15px;
+    box-shadow: 0 5px 18px #008cff44;
+}
+
+.create-button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+#roomInfo {
+    color: #9db3d2;
+    font-size: 13px;
+    margin: 15px 0 0;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    color: #536681;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+@media (max-width: 450px) {
+    .game-panel,
+    .online-panel {
+        padding: 14px;
+    }
+
+    .info {
+        gap: 7px;
+    }
+}
+
+
+.room-display {
+    margin-top: 18px;
+    padding: 20px 12px;
+    background: linear-gradient(145deg, #0b1b32, #122c49);
+    border: 1px solid #2876a5;
+    border-radius: 16px;
+    box-shadow: inset 0 0 25px #168bd51a;
+}
+
+.room-label {
+    margin: 0 0 10px;
+    color: #38d9ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+#roomInfo {
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 8vw, 42px);
+    font-weight: 800;
+    letter-spacing: 8px;
+    margin: 0;
+    text-shadow: 0 0 15px #38d9ff88;
+}
+
+.copy-button {
+    margin-top: 14px;
+    padding: 9px 20px;
+    background: #183d5c;
+    color: #70ddff;
+    border: 1px solid #38bce8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.copy-button:hover:not(:disabled) {
+    background: #245b83;
+}
+
+.copy-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.room-hint {
+    color: #849bb8;
+    font-size: 11px;
+    margin: 12px 0 0;
+}
+.join-room {
+    margin-top: 22px;
+    padding: 18px 12px;
+    background: #0c1629;
+    border: 1px solid #263b60;
+    border-radius: 14px;
+}
+
+.join-room h3 {
+    margin: 0 0 14px;
+    color: #dceaff;
+    font-size: 16px;
+}
+
+#joinRoomId {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #385782;
+    border-radius: 9px;
+    background: #081323;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    letter-spacing: 5px;
+    outline: none;
+}
+
+#joinRoomId:focus {
+    border-color: #38d9ff;
+}
+
+.join-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #245b83;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.join-button:hover {
+    background: #3079a8;
+}
+
+#joinMessage {
+    min-height: 20px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #38d9ff;
+}
