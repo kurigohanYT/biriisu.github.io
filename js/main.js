@@ -247,7 +247,7 @@ function update() {
 
         let showLoser = false;
 
-        // 仕掛けた本人だけに、選んだ電流の椅子を表示
+        // 仕掛けた本人だけが選択中の電流の椅子を見られる
         if (
             game.phase === "choose_chair" &&
             currentPlayerIndex === game.chooser &&
@@ -256,18 +256,16 @@ function update() {
             showLoser = chair === mySecretLoser;
         }
 
-        // 電流を引いた後は両者に公開
+        // 電流を引いた後は両プレイヤーに公開
         if (
             game.revealedLoser === true &&
-            game.lastLoser !== null
+            game.lastLoser !== null &&
+            game.lastLoser !== undefined
         ) {
-            showLoser = chair === game.lastLoser;
+            showLoser = chair === Number(game.lastLoser);
         }
 
-        button.classList.toggle(
-            "loser",
-            exists && showLoser
-        );
+        button.classList.toggle("loser", exists && showLoser);
     });
 }
 
