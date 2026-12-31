@@ -52,8 +52,9 @@ export function sit(game, chair, loser) {
         player.out++;
 
         game.lastMessage =
-            `${sitter === 0 ? "A" : "B"}が電流の椅子を引いた！` +
-            `得点は0点！${player.out}アウト！電流の椅子は${loser}番！`;
+    `${sitter === 0 ? "A" : "B"}が電流の椅子を引いた！` +
+    `合計${player.out}アウト！得点は0点！` +
+    `電流の椅子は${loser}番！`;
     } else {
         // 安全な椅子
         player.point += chair;
