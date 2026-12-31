@@ -31,7 +31,8 @@ export async function joinRoom(user, roomId) {
     const roomRef = ref(db, "rooms/" + roomId);
 
     const result = await runTransaction(roomRef, currentData => {
-        if (currentData === null) return;
+        // 重要：nullを返してサーバーのデータとの再確認を促す
+        if (currentData === null) return null;
 
         if (currentData.host === user.uid) return;
         if (currentData.guest != null) return;
