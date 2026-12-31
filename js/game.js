@@ -9,13 +9,8 @@ export function createGame() {
         chooser: 0,
         phase: "choose_loser",
         pendingChair: null,
-
-        // 電流の椅子
         lastLoser: null,
-
-        // 電流の椅子を公開したか
         revealedLoser: false,
-
         finished: false,
         winner: null,
         lastMessage: ""
@@ -30,7 +25,6 @@ export function chooseLoser(game, chair) {
     game.lastLoser = chair;
     game.revealedLoser = false;
     game.pendingChair = null;
-
     game.phase = "choose_chair";
 
     const sitter = 1 - game.chooser;
@@ -52,14 +46,16 @@ export function sit(game, chair, loser) {
     if (chair === loser) {
         player.out++;
 
-        // 得点は増えない
-        game.revealedLoser = true;
+        // 得点を0にする
+        player.point = 0;
+
+        // 電流の椅子を公開
         game.lastLoser = loser;
+        game.revealedLoser = true;
 
         game.lastMessage =
             `${sitter === 0 ? "A" : "B"}が電流の椅子を引いた！` +
             `電流の椅子は ${loser} 番！得点は0点！`;
-
     } else {
         // 安全な椅子
         player.point += chair;
@@ -69,7 +65,8 @@ export function sit(game, chair, loser) {
             `${chair}点獲得！`;
     }
 
-    // 安全な椅子だけ消える
+    // 電流の椅子は消さない
+    // 安全な椅子だけ消す
     if (chair !== loser) {
         game.chairs = game.chairs.filter(c => c !== chair);
     }
@@ -89,7 +86,7 @@ export function sit(game, chair, loser) {
         game.winner = 1 - sitter;
         game.lastMessage =
             `${sitter === 0 ? "A" : "B"}が3アウト！` +
-            `${1 - sitter === 0 ? "A" : "B"}の勝利！`;
+            `${sitter === 0 ? "B" : "A"}の勝利！`;
         return;
     }
 
