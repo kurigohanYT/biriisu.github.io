@@ -104,13 +104,13 @@ async function resolvePendingChair() {
         const snapshot = await get(secretRef);
 
         if (!snapshot.exists()) {
-            throw new Error("はずれの情報が見つかりません");
+            throw new Error("電流の椅子の情報が見つかりません");
         }
 
         const loser = snapshot.val();
         const chair = game.pendingChair;
 
-        // 結果を判定
+        // 判定
         sit(game, chair, loser);
 
         // 結果を公開
@@ -148,7 +148,6 @@ function watchRoom(roomId) {
 
         game = snapshot.val();
 
-        // 新しいはずれ選択ターンになったら秘密情報をリセット
         if (game.phase === "choose_loser") {
             mySecretLoser = null;
         }
@@ -157,10 +156,7 @@ function watchRoom(roomId) {
 
         update();
 
-        // 自分がはずれを選んだ側なら秘密情報を取得
         loadMySecretLoser();
-
-        // 相手が座ったら結果判定
         resolvePendingChair();
     });
 }
@@ -205,20 +201,17 @@ function getActor() {
 
 // 画面更新
 function update() {
-    // プレイヤー情報
     playerA.textContent =
         `A：${game.players[0].point} pt / ${game.players[0].out} out`;
 
     playerB.textContent =
         `B：${game.players[1].point} pt / ${game.players[1].out} out`;
 
-    // 自分の役割
     if (currentPlayerIndex !== null) {
         myRole.textContent =
             `あなたは ${currentPlayerIndex === 0 ? "A" : "B"} です`;
     }
 
-    // 状態表示
     if (game.finished) {
         if (game.winner === -1) {
             status.textContent = "引き分け！";
@@ -228,10 +221,10 @@ function update() {
         }
     } else if (game.phase === "choose_loser") {
         status.textContent =
-            `${game.chooser === 0 ? "A" : "B"}：はずれの椅子を選んでください`;
+            `${game.chooser === 0 ? "A" : "B"}：電流の椅子を選んでください`;
     } else {
         status.textContent =
-            `${game.chooser === 0 ? "A" : "B"}がはずれを選びました！`;
+            `${game.chooser === 0 ? "A" : "B"}が電流の椅子を仕掛けました！`;
 
         status.textContent +=
             ` ${game.chooser === 0 ? "B" : "A"}が座る椅子を選んでください`;
@@ -239,7 +232,6 @@ function update() {
 
     message.textContent = game.lastMessage;
 
-    // 椅子の表示
     const actor = getActor();
 
     buttons.forEach(button => {
@@ -253,16 +245,23 @@ function update() {
             game.finished ||
             currentPlayerIndex !== actor;
 
-        // はずれ表示
         let showLoser = false;
 
+        // 仕掛けた本人だけに、選んだ電流の椅子を表示
         if (
             game.phase === "choose_chair" &&
             currentPlayerIndex === game.chooser &&
             mySecretLoser !== null
         ) {
-            // はずれを選んだ本人だけに表示
             showLoser = chair === mySecretLoser;
+        }
+
+        // 電流を引いた後は両者に公開
+        if (
+            game.revealedLoser === true &&
+            game.lastLoser !== null
+        ) {
+            showLoser = chair === game.lastLoser;
         }
 
         button.classList.toggle(
@@ -288,7 +287,6 @@ buttons.forEach(button => {
 
         try {
             if (game.phase === "choose_loser") {
-                // 秘密情報を本人専用の場所に保存
                 await set(
                     ref(
                         db,
@@ -309,7 +307,6 @@ buttons.forEach(button => {
                 update();
 
             } else if (game.phase === "choose_chair") {
-                // 座る椅子だけを公開
                 await set(
                     ref(db, `rooms/${currentRoomId}/game/pendingChair`),
                     chair
